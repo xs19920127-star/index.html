@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>从业信息证书</title>
+    <style>
+        body {
+            font-family: "Microsoft Yahei", sans-serif;
+            margin: 20px;
+        }
+        table {
+            border-collapse: collapse;
+            width: 100%;
+            margin-bottom: 8px;
+        }
+        td, th {
+            border: 1px solid #ddd;
+            padding: 8px;
+        }
+        .header-row td {
+            background-color: #a4c2f4;
+            font-weight: bold;
+            color: #333;
+            text-align: center;
+            cursor: pointer;
+        }
+        .info-row td {
+            background-color: #fff;
+        }
+        .toggle-row {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+
+<table>
+    <tr class="info-row">
+        <td style="width:120px;background-color:#a4c2f4;font-weight:bold;">证书编号</td>
+        <td>浙质检025673</td>
+    </tr>
+    <tr class="info-row">
+        <td style="background-color:#a4c2f4;font-weight:bold;">姓名</td>
+        <td>熊师</td>
+    </tr>
+    <tr class="info-row">
+        <td style="background-color:#a4c2f4;font-weight:bold;">性别</td>
+        <td>男</td>
+    </tr>
+    <tr class="info-row">
+        <td style="background-color:#a4c2f4;font-weight:bold;">身份证号码</td>
+        <td>422826198907092534</td>
+    </tr>
+    <tr class="info-row">
+        <td style="background-color:#a4c2f4;font-weight:bold;">现从业机构</td>
+        <td>核工业金华勘测设计院有限公司</td>
+    </tr>
+    <tr class="info-row">
+        <td style="background-color:#a4c2f4;font-weight:bold;">现从业地址</td>
+        <td>金华市婺城区文苑街81号</td>
+    </tr>
+</table>
+
+<!-- 从业机构变更记录 -->
+<table>
+    <tr class="header-row" onclick="toggle('org')">
+        <td colspan="2">从业机构变更记录 (点击收起)</td>
+    </tr>
+    <tr id="org" class="toggle-row">
+        <td style="width:30%;text-align:center;">变更日期<br>变更类型</td>
+        <td>原从业机构及现从业机构</td>
+    </tr>
+</table>
+
+<!-- 从业场所变更记录 -->
+<table>
+    <tr class="header-row" onclick="toggle('place')">
+        <td colspan="2">从业场所变更记录 (点击收起)</td>
+    </tr>
+    <tr id="place" class="toggle-row">
+        <td style="width:30%;text-align:center;">变更日期</td>
+        <td>原从业场所及现从业场所</td>
+    </tr>
+</table>
+
+<!-- 专业类别记录 -->
+<table>
+    <tr class="header-row" onclick="toggle('major')">
+        <td colspan="5">专业类别记录 (点击收起)</td>
+    </tr>
+    <tr id="major" class="toggle-row">
+        <th>发证日期</th>
+        <th>专业类别</th>
+        <th>发证类型</th>
+        <th>实操考核</th>
+        <th>证书状态</th>
+    </tr>
+    <tr id="major" class="toggle-row">
+        <td>2024-08-23</td>
+        <td>地基基础B</td>
+        <td>承诺制</td>
+        <td>合格</td>
+        <td>正常</td>
+    </tr>
+    <tr id="major" class="toggle-row">
+        <td>2024-08-23</td>
+        <td>地基基础A</td>
+        <td>承诺制</td>
+        <td>合格</td>
+        <td>正常</td>
+    </tr>
+</table>
+
+<!-- 继续教育记录 -->
+<table>
+    <tr class="header-row" onclick="toggle('edu')">
+        <td colspan="2">继续教育(培训)记录 (点击收起)</td>
+    </tr>
+    <tr id="edu" class="toggle-row">
+        <td style="width:30%;text-align:center;">日期</td>
+        <td>继续教育结果</td>
+    </tr>
+</table>
+
+<!-- 变更记录汇总 -->
+<table>
+    <tr class="header-row" onclick="toggle('summary')">
+        <td colspan="2">变更记录汇总 (点击收起)</td>
+    </tr>
+    <tr id="summary" class="toggle-row">
+        <td style="width:30%;text-align:center;">变更日期</td>
+        <td>变更内容</td>
+    </tr>
+</table>
+
+<script>
+function toggle(id) {
+    const rows = document.querySelectorAll('#' + id);
+    const header = document.querySelector(`[onclick="toggle('${id}')"] td`);
+    
+    rows.forEach(row => {
+        row.style.display = row.style.display === 'none' ? 'table-row' : 'none';
+    });
+
+    if (header.innerText.includes('展开')) {
+        header.innerText = header.innerText.replace('展开', '收起');
+    } else {
+        header.innerText = header.innerText.replace('收起', '展开');
+    }
+}
+</script>
+
+</body>
+</html>
